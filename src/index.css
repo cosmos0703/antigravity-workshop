@@ -1,0 +1,169 @@
+:root {
+  --font-sans: 'Pretendard', 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* HSL Palette - Premium Light Mode with Royal Indigo & Slate Navy */
+  --primary: 243 75% 59%;       /* Vibrant Indigo (#4f46e5) */
+  --primary-glow: 243 75% 59% / 0.15;
+  --primary-hover: 243 75% 52%;
+  --secondary: 199 89% 48%;     /* Deep Sky Blue */
+  --accent: 24 100% 50%;        /* Vibrant Orange for highlight */
+  
+  --bg-app: 210 40% 98%;        /* Soft clean grey-blue tint background */
+  --bg-card: 0 0% 100% / 0.85;  /* Frosted glass white */
+  --border-card: 214 32% 91% / 0.6;
+  
+  --text-main: 222 47% 11%;     /* Deep slate navy */
+  --text-muted: 220 14% 46%;    /* Muted grey */
+  
+  --success: 142 71% 45%;       /* Soft premium green */
+  --warning: 38 92% 50%;
+  --error: 346 84% 61%;
+  
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  
+  --shadow-sm: 0 2px 8px -1px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 12px 24px -4px rgb(0 0 0 / 0.08), 0 4px 12px -2px rgb(0 0 0 / 0.03);
+  --shadow-lg: 0 24px 48px -12px rgb(0 0 0 / 0.12), 0 8px 24px -4px rgb(0 0 0 / 0.04);
+  
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: hsl(var(--bg-app));
+  color: hsl(var(--text-main));
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background-color: hsl(var(--bg-card));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid hsl(var(--border-card));
+  box-shadow: var(--shadow-md);
+}
+
+/* Layout container */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(79 70 229 / 0.4); }
+  50% { box-shadow: 0 0 0 8px rgb(79 70 229 / 0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scrollbar customizations */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--text-muted) / 0.2);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--text-muted) / 0.4);
+}
+
+/* Custom styled inputs & buttons for premium feel */
+.input-premium {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  border: 2px solid hsl(var(--border-card));
+  background-color: hsl(var(--bg-card));
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  color: hsl(var(--text-main));
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.input-premium:focus {
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 4px rgb(79 70 229 / 0.1);
+  transform: translateY(-1px);
+}
+
+.btn-premium {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  background-color: hsl(var(--primary));
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 12px rgb(79 70 229 / 0.2);
+}
+
+.btn-premium:hover {
+  background-color: hsl(var(--primary-hover));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(79 70 229 / 0.3);
+}
+
+.btn-premium:active {
+  transform: translateY(0);
+}
+
+.btn-premium:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Map Overrides */
+.maplibregl-ctrl-logo, .maplibregl-ctrl-attrib {
+  display: none !important; /* Clean premium map view, hide credits from main UI block */
+}
